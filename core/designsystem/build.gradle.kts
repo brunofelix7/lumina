@@ -5,7 +5,11 @@ plugins {
 
 android {
     namespace = "dev.brunofelix.lumina.core.designsystem"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         minSdk = 26
@@ -57,7 +61,6 @@ dependencies {
     // Unit tests
     testImplementation(libs.kotest.runner.junit5)
     testImplementation(libs.kotest.assertions.core)
-    testImplementation(libs.mockk)
 
     // Instrumentation tests
     androidTestImplementation(libs.androidx.junit)

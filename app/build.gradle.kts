@@ -8,7 +8,11 @@ plugins {
 
 android {
     namespace = "dev.brunofelix.lumina"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "dev.brunofelix.lumina"
