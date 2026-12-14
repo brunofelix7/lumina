@@ -10,6 +10,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.addOutline
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.nativePaint
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -34,7 +35,7 @@ fun Modifier.glowShadow(
     val sigma = blurRadius.toPx() / 2f
     val shadowRadius = ((sigma - SKIA_RADIUS_TO_SIGMA_BIAS) / SKIA_RADIUS_TO_SIGMA_SCALE).coerceAtLeast(0f)
     val paint = Paint().apply {
-        asFrameworkPaint().apply {
+        nativePaint.apply {
             this.color = android.graphics.Color.TRANSPARENT
             setShadowLayer(shadowRadius, 0f, offsetY.toPx(), color.toArgb())
         }
